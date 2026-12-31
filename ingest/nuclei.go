@@ -44,7 +44,9 @@ func ParseNuclei(data string) (*Result, error) {
 		if nr.MatchedAt != "" {
 			host = nr.MatchedAt
 		}
-		host = urlutil.RedactURLUserinfo(host)
+		if u, err := url.Parse(host); err != nil || u.User != nil {
+			host = urlutil.RedactURLUserinfo(host)
+		}
 
 		if host != "" && !seenHosts[host] {
 			seenHosts[host] = true
